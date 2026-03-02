@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江苏省基础设施与经济社会发展专题数据库</title>
+    <!-- 引入 Font Awesome 图标库 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0f4c81; /* 深邃学术蓝 */
+            --secondary-color: #3b82f6; /* 亮蓝色 */
+            --bg-color: #f4f7f9;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-light: #666666;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* 顶部导航与标题栏 */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1e3a8a);
+            color: white;
+            padding: 3rem 5%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "\f1c0"; /* 数据库图标水印 */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 5%;
+            top: -20px;
+            font-size: 15rem;
+            opacity: 0.05;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            margin-bottom: 20px;
+        }
+
+        .header-btns button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .header-btns button:hover {
+            background-color: #2563eb;
+        }
+
+        .header-btns button.outline {
+            background-color: transparent;
+            border: 1px solid white;
+        }
+
+        .header-btns button.outline:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* 数据核心指标速览 */
+        .stats-bar {
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 1.5rem 5%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* 主体内容区 */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* 三大模块卡片网格 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-top: 4px solid var(--secondary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .card:nth-child(1) { border-top-color: var(--secondary-color); }
+        .card:nth-child(2) { border-top-color: var(--success); }
+        .card:nth-child(3) { border-top-color: var(--warning); }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card:nth-child(1) .card-icon { color: var(--secondary-color); }
+        .card:nth-child(2) .card-icon { color: var(--success); }
+        .card:nth-child(3) .card-icon { color: var(--warning); }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .card ul li i {
+            position: absolute;
+            left: 0;
+            top: 4px;
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        /* 模拟数据库展示表格 */
+        .data-preview {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .preview-header h3 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .search-box {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            width: 250px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: white;
+            display: inline-block;
+        }
+
+        .tag-panel { background-color: var(--secondary-color); }
+        .tag-new { background-color: var(--success); }
+        .tag-policy { background-color: var(--warning); }
+
+        /* 页脚 */
+        footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .stats-bar { flex-direction: column; gap: 15px; }
+            .preview-header { flex-direction: column; gap: 10px; align-items: flex-start; }
+            .search-box { width: 100%; box-sizing: border-box; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航与标题 -->
+    <header>
+        <div class="header-content">
+            <h1>江苏省基础设施与经济社会发展专题数据库</h1>
+            <p class="subtitle">课题组依托长期积累构建，全面支撑长三角区域经济、传统基建与新基建深度研究的综合型平台。</p>
+            <div class="header-btns">
+                <button><i class="fa-solid fa-database"></i> 进入数据库</button>
+                <button class="outline"><i class="fa-solid fa-download"></i> 数据申请指引</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 核心指标速览 -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-num">20<span style="font-size: 1rem;">年</span></span>
+            <span class="stat-label">时间跨度 (2005-2024)</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">13<span style="font-size: 1rem;">个</span></span>
+            <span class="stat-label">覆盖省内设区市</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">300<span style="font-size: 1rem;">+</span></span>
+            <span class="stat-label">政策文本收录量</span>
+        </div>
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        <h2 class="section-title">核心数据模块</h2>
+        
+        <!-- 三大模块展示 -->
+        <div class="grid-cards">
+            <!-- 模块一：传统基建 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>传统基建面板数据</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> <strong>区域覆盖：</strong>长三角及江苏省13个设区市</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>时间跨度：</strong>近20年（2005-2024年）</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>核心指标：</strong>交通、能源、水利等传统基建投资额</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>数据形态：</strong>历年投资额追踪与资本存量估算面板数据</li>
+                </ul>
+            </div>
+
+            <!-- 模块二：新型基建 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-server"></i></div>
+                <h3>新型基础设施专项数据</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> <strong>通信网络：</strong>历年5G基站空间分布与建设密度指标</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>算力设施：</strong>数据中心（IDC）算力规模与能耗统计</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>融合基建：</strong>智慧交通、智能电网等数字化改造项目进度</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>特点：</strong>高频次、细粒度的专项前沿指标</li>
+                </ul>
+            </div>
+
+            <!-- 模块三：政策文本 -->
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-file-contract"></i></div>
+                <h3>宏观政策文本数据库</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> <strong>文件规模：</strong>搜集整理国家及江苏省政策文件300余份</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>“新基建”专题：</strong>涵盖新型基础设施建设指导意见及规划</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>“十五五”前瞻：</strong>相关前期研究及规划储备文件库</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>资金管理：</strong>地方政府专项债管理与基建融资政策库</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模拟数据检索列表 -->
+        <div class="data-preview">
+            <div class="preview-header">
+                <h3><i class="fa-solid fa-table-list"></i> 数据集目录概览</h3>
+                <input type="text" class="search-box" placeholder="搜索数据集名称、标签或年份...">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>数据集名称</th>
+                        <th>所属模块</th>
+                        <th>时间维度</th>
+                        <th>更新状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>江苏省13市交通基础设施资本存量测算表</td>
+                        <td><span class="tag tag-panel">传统基建</span></td>
+                        <td>2005 - 2024</td>
+                        <td><span style="color:var(--success);"><i class="fa-solid fa-circle-check"></i> 已校验</span></td>
+                        <td><a href="#" style="color:var(--secondary-color); text-decoration:none;">详情</a></td>
+                    </tr>
+                    <tr>
+                        <td>长三角地区5G基站空间分布与密度数据集</td>
+                        <td><span class="tag tag-new">新型基建</span></td>
+                        <td>2019 - 2024</td>
+                        <td><span style="color:var(--success);"><i class="fa-solid fa-circle-check"></i> 已校验</span></td>
+                        <td><a href="#" style="color:var(--secondary-color); text-decoration:none;">详情</a></td>
+                    </tr>
+                    <tr>
+                        <td>国家及江苏省“新基建”相关政策文本汇编（NLP处理版）</td>
+                        <td><span class="tag tag-policy">政策文本</span></td>
+                        <td>2018 - 2024</td>
+                        <td><span style="color:var(--success);"><i class="fa-solid fa-circle-check"></i> 已校验</span></td>
+                        <td><a href="#" style="color:var(--secondary-color); text-decoration:none;">详情</a></td>
+                    </tr>
+                    <tr>
+                        <td>江苏省市级专项债项目投向基建领域明细库</td>
+                        <td><span class="tag tag-policy">政策文本</span></td>
+                        <td>2015 - 2024</td>
+                        <td><span style="color:var(--warning);"><i class="fa-solid fa-spinner"></i> 清洗中</span></td>
+                        <td><a href="#" style="color:var(--secondary-color); text-decoration:none;">详情</a></td>
+                    </tr>
+                    <tr>
+                        <td>设区市能源与水利投资面板数据合并集</td>
+                        <td><span class="tag tag-panel">传统基建</span></td>
+                        <td>2005 - 2024</td>
+                        <td><span style="color:var(--success);"><i class="fa-solid fa-circle-check"></i> 已校验</span></td>
+                        <td><a href="#" style="color:var(--secondary-color); text-decoration:none;">详情</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2024 江苏省基础设施与经济社会发展研究课题组. All Rights Reserved.</p>
+        <p>本数据库仅限课题组内部学术研究及获准授权的机构使用，严禁未经许可的商业用途。</p>
+    </footer>
+
+</body>
+</html>
